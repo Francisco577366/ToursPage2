@@ -1,0 +1,31 @@
+version: "3.8"
+
+services:
+  build-js:
+    build: .
+    command: npm run build:js
+    volumes:
+      - .:/app
+      - /app/node_modules
+  api:
+    build: .
+    ports:
+      - 3000:3000
+    env_file:
+      - config.env
+    volumes:
+      - ./server.js:/app/server.js
+      - ./config.env:/app/config.env
+      - ./utils:/app/utils
+    command: npx nodemon server.js
+    depends_on:
+      - db
+  db:
+    image: mongo:5.0.19-focal
+    ports:
+      - 27017:27017
+    volumes:
+      - gamify:/data/db
+
+volumes:
+  gamify:
