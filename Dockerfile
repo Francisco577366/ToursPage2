@@ -11,8 +11,6 @@ COPY --chown=react package*.json ./
 
 RUN npm install --omit=dev=false
 
-COPY --chown=react config.env ./config.env
-
 COPY --chown=react . .
 
 EXPOSE 3000

@@ -1,8 +1,18 @@
 import dotenv from 'dotenv'
 import mongoose from 'mongoose'
+import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
 import app from './app.server.js'
 import { initStripe } from './utils/stripe.js'
-dotenv.config({ path: './config.env' })
+
+// Load .env only in development or when file exists (e.g., local dev). Platforms like Render inject env vars.
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+const envPath = path.join(__dirname, 'config.env')
+if (process.env.NODE_ENV !== 'production' && fs.existsSync(envPath)) {
+  dotenv.config({ path: envPath })
+}
 initStripe()
 // utils/stripe.js
 
